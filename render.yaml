@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smartbus-advanced
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: gunicorn bus.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SMARTBUS_DEBUG
+        value: "0"
+      - key: SMARTBUS_SECRET_KEY
+        generateValue: true
+      - key: SMARTBUS_COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smartbus-db
+          property: connectionString
+
+databases:
+  - name: smartbus-db
+    plan: free

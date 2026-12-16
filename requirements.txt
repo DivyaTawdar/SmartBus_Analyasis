@@ -1,0 +1,13 @@
+Django==6.1.1
+fastapi==0.141.1
+uvicorn[standard]==0.54.0
+pandas==3.0.6
+numpy==2.5.3
+pydantic==2.13.5
+email-validator==2.3.0
+psycopg[binary]==3.3.6
+reportlab==5.1.0
+scikit-learn>=1.5
+gunicorn>=22.0.0
+whitenoise>=6.7.0
+dj-database-url>=2.2.0
